@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Growth Intelligence — System Architecture</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0f0f0f;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    padding: 40px 60px;
+    min-height: 100vh;
+  }
+  h1 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 48px;
+    letter-spacing: 0.3px;
+  }
+  .section {
+    margin-bottom: 56px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-number {
+    background: #1a1a2e;
+    border: 1px solid #2a2a4a;
+    color: #7b8cde;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ccc;
+  }
+
+  /* ── Source boxes ── */
+  .collection-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .sources-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .source-box {
+    background: linear-gradient(135deg, #0d1b2a, #1b2838);
+    border: 1px solid #1e3a5f;
+    border-radius: 8px;
+    padding: 12px 18px;
+    min-width: 210px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .source-box:hover { border-color: #3b82f6; }
+  .source-box.blocked {
+    border-color: #44362a;
+    background: linear-gradient(135deg, #1a1510, #2a1f15);
+  }
+  .source-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #7eb8f7;
+    margin-bottom: 2px;
+  }
+  .source-box.blocked .source-name { color: #c4a35a; }
+  .source-detail {
+    font-size: 11px;
+    color: #5a7a9a;
+  }
+  .source-count {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e0e0e0;
+    margin-top: 4px;
+  }
+
+  /* ── Arrows ── */
+  .arrow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+  .arrow-h {
+    color: #3b82f6;
+    font-size: 28px;
+    line-height: 1;
+    opacity: 0.5;
+  }
+
+  /* ── Central hub ── */
+  .hub-box {
+    background: linear-gradient(135deg, #0a2a1a, #143a24);
+    border: 2px solid #22c55e;
+    border-radius: 12px;
+    padding: 24px 32px;
+    text-align: center;
+    min-width: 200px;
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.08);
+  }
+  .hub-label {
+    font-size: 12px;
+    color: #4ade80;
+    letter-spacing: 1px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .hub-count {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .hub-unit {
+    font-size: 12px;
+    color: #5a8a6a;
+    margin-top: 2px;
+  }
+
+  /* ── Pipeline ── */
+  .pipeline-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .pipe-step {
+    background: linear-gradient(135deg, #0a1a0a, #142a14);
+    border: 1px solid #2a5a2a;
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 150px;
+    transition: border-color 0.2s;
+  }
+  .pipe-step:hover { border-color: #4ade80; }
+  .pipe-step.ai {
+    border-color: #7c3aed;
+    background: linear-gradient(135deg, #1a0a2a, #2a1440);
+  }
+  .pipe-step.ai:hover { border-color: #a78bfa; }
+  .pipe-step.output {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #1a1508, #2a2010);
+  }
+  .pipe-num {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4ade80;
+    letter-spacing: 0.5px;
+  }
+  .pipe-step.ai .pipe-num { color: #a78bfa; }
+  .pipe-step.output .pipe-num { color: #f59e0b; }
+  .pipe-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #d0d0d0;
+    margin-top: 2px;
+  }
+  .pipe-desc {
+    font-size: 10px;
+    color: #5a7a5a;
+    margin-top: 2px;
+  }
+  .pipe-step.ai .pipe-desc { color: #7a5a9a; }
+  .pipe-arrow {
+    color: #4ade80;
+    font-size: 20px;
+    margin: 0 4px;
+    opacity: 0.4;
+  }
+
+  /* ── Automation ── */
+  .automation-grid {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .workflow-card {
+    background: #111118;
+    border: 1px solid #222238;
+    border-radius: 12px;
+    padding: 28px 24px;
+    min-width: 340px;
+    max-width: 420px;
+    flex: 1;
+  }
+  .wf-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e0e0e0;
+    margin-bottom: 4px;
+  }
+  .wf-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+  .wf-badge.weekly {
+    background: #1a2a1a;
+    color: #4ade80;
+    border: 1px solid #2a4a2a;
+  }
+  .wf-badge.daily {
+    background: #2a1a1a;
+    color: #f87171;
+    border: 1px solid #4a2a2a;
+  }
+  .wf-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .wf-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+  }
+  .wf-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 20px;
+  }
+  .wf-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4ade80;
+    flex-shrink: 0;
+  }
+  .wf-dot.schedule { background: #3b82f6; }
+  .wf-dot.delivery { background: #a855f7; }
+  .wf-dot.alert { background: #ef4444; }
+  .wf-dot.condition { background: #f59e0b; }
+  .wf-line {
+    width: 2px;
+    flex: 1;
+    min-height: 20px;
+    background: #2a2a3a;
+  }
+  .wf-step-content {
+    padding-top: 0;
+  }
+  .wf-step-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d0d0d0;
+  }
+  .wf-step-detail {
+    font-size: 11px;
+    color: #5a5a7a;
+    margin-top: 1px;
+  }
+
+  /* ── Delivery ── */
+  .delivery-section {
+    margin-top: 48px;
+    text-align: center;
+  }
+  .delivery-label {
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .delivery-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .delivery-box {
+    background: linear-gradient(135deg, #1a0a2a, #201040);
+    border: 1px solid #3a2a5a;
+    border-radius: 8px;
+    padding: 14px 24px;
+    text-align: center;
+    min-width: 240px;
+  }
+  .delivery-icon {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .delivery-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #c4b5fd;
+  }
+  .delivery-target {
+    font-size: 11px;
+    color: #6a5a8a;
+    margin-top: 2px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  /* ── Legend ── */
+  .legend {
+    margin-top: 56px;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .legend-dot.green { background: #22c55e; }
+  .legend-dot.yellow { background: #f59e0b; }
+  .legend-dot.blue { background: #3b82f6; }
+  .legend-dot.purple { background: #a855f7; }
+  .legend-label {
+    font-size: 12px;
+    color: #666;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid #1a1a2a;
+    margin: 8px 0 0 0;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    margin-top: 48px;
+    font-size: 11px;
+    color: #333;
+    letter-spacing: 0.3px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Claude Growth Intelligence — System Architecture</h1>
+<p class="subtitle">End-to-end automated pipeline: collection, analysis, reporting, and alerting</p>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 1: DATA COLLECTION                  -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-number">PART 1</span>
+    <span class="section-title">Data Collection Layer</span>
+  </div>
+
+  <div class="collection-grid">
+    <div class="sources-col">
+      <div class="source-box">
+        <div class="source-name">Arctic Shift (Reddit)</div>
+        <div class="source-detail">Subreddit mentions &amp; discussions</div>
+        <div class="source-count">14,153 <span class="source-detail">posts</span></div>
+      </div>
+      <div class="source-box">
+        <div class="source-name">Hacker News API</div>
+        <div class="source-detail">Stories, comments &amp; ask-HN</div>
+        <div class="source-count">2,800 <span class="source-detail">stories</span></div>
+      </div>
+      <div class="source-box">
+        <div class="source-name">GitHub API</div>
+        <div class="source-detail">Star events &amp; repo activity</div>
+        <div class="source-count">42,299 <span class="source-detail">star events</span></div>
+      </div>
+    </div>
+
+    <div class="arrow-col">
+      <div class="arrow-h">&#x2192;</div>
+      <div class="arrow-h">&#x2192;</div>
+      <div class="arrow-h">&#x2192;</div>
+    </div>
+
+    <div class="hub-box">
+      <div class="hub-label">Unified Events</div>
+      <div class="hub-count">59,481</div>
+      <div class="hub-unit">total events collected</div>
+    </div>
+
+    <div class="arrow-col">
+      <div class="arrow-h">&#x2190;</div>
+      <div class="arrow-h">&#x2190;</div>
+      <div class="arrow-h">&#x2190;</div>
+    </div>
+
+    <div class="sources-col">
+      <div class="source-box">
+        <div class="source-name">YouTube API</div>
+        <div class="source-detail">Video mentions &amp; tutorials</div>
+        <div class="source-count">229 <span class="source-detail">videos</span></div>
+      </div>
+      <div class="source-box">
+        <div class="source-name">Twitter API</div>
+        <div class="source-detail">Public tweets &amp; threads</div>
+        <div class="source-count">493 <span class="source-detail">tweets</span></div>
+      </div>
+      <div class="source-box blocked">
+        <div class="source-name">G2 (blocked — documented)</div>
+        <div class="source-detail">Manual extraction only</div>
+        <div class="source-count">5 <span class="source-detail">manual rows</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 2: ANALYSIS LAYER                   -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-number">PART 2</span>
+    <span class="section-title">Analysis Layer</span>
+  </div>
+
+  <div class="pipeline-flow">
+    <div class="pipe-step">
+      <div class="pipe-num">01</div>
+      <div class="pipe-name">temporal_analysis.py</div>
+      <div class="pipe-desc">Time-series decomposition</div>
+    </div>
+    <span class="pipe-arrow">&#x2192;</span>
+    <div class="pipe-step">
+      <div class="pipe-num">02</div>
+      <div class="pipe-name">content_format.py</div>
+      <div class="pipe-desc">Content classification</div>
+    </div>
+    <span class="pipe-arrow">&#x2192;</span>
+    <div class="pipe-step">
+      <div class="pipe-num">03</div>
+      <div class="pipe-name">crossover_analysis.py</div>
+      <div class="pipe-desc">Cross-platform correlation</div>
+    </div>
+    <span class="pipe-arrow">&#x2192;</span>
+    <div class="pipe-step">
+      <div class="pipe-num">04</div>
+      <div class="pipe-name">sentiment_trajectory.py</div>
+      <div class="pipe-desc">Sentiment tracking</div>
+    </div>
+    <span class="pipe-arrow">&#x2192;</span>
+    <div class="pipe-step">
+      <div class="pipe-num">05</div>
+      <div class="pipe-name">developer_adoption.py</div>
+      <div class="pipe-desc">Adoption curve modeling</div>
+    </div>
+    <span class="pipe-arrow">&#x2192;</span>
+    <div class="pipe-step ai">
+      <div class="pipe-num">06 &middot; CLAUDE API</div>
+      <div class="pipe-name">generate_report.py</div>
+      <div class="pipe-desc">AI-powered report generation</div>
+    </div>
+    <span class="pipe-arrow" style="color: #f59e0b;">&#x2192;</span>
+    <div class="pipe-step output">
+      <div class="pipe-num">OUTPUT</div>
+      <div class="pipe-name">playbook_analysis.md</div>
+      <div class="pipe-desc">Strategic playbook</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 3: AUTOMATION LAYER                 -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-number">PART 3</span>
+    <span class="section-title">Automation Layer</span>
+  </div>
+
+  <div class="automation-grid">
+    <!-- Weekly Report -->
+    <div class="workflow-card">
+      <div class="wf-title">Weekly Report Workflow</div>
+      <div class="wf-badge weekly">n8n &middot; WEEKLY</div>
+      <div class="wf-steps">
+        <div class="wf-step">
+          <div class="wf-connector">
+            <div class="wf-dot schedule"></div>
+            <div class="wf-line"></div>
+          </div>
+          <div class="wf-step-content">
+            <div class="wf-step-name">Schedule Trigger</div>
+            <div class="wf-step-detail">Every Monday at 9:00 AM (Asia/Almaty)</div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-connector">
+            <div class="wf-dot"></div>
+            <div class="wf-line"></div>
+          </div>
+          <div class="wf-step-content">
+            <div class="wf-step-name">run_all.py</div>
+            <div class="wf-step-detail">Full pipeline execution &middot; 74.5 sec</div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-connector">
+            <div class="wf-dot"></div>
+            <div class="wf-line"></div>
+          </div>
+          <div class="wf-step-content">
+            <div class="wf-step-name">spike_checker.py --summary</div>
+            <div class="wf-step-detail">Generate weekly summary JSON</div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-connector">
+            <div class="wf-dot condition"></div>
+            <div class="wf-line"></div>
+          </div>
+          <div class="wf-step-content">
+            <div class="wf-step-name">Pipeline Succeeded?</div>
+            <div class="wf-step-detail">IF exit code == 0 &rarr; deliver, else alert</div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-connector">
+            <div class="wf-dot delivery"></div>
+          </div>
+          <div class="wf-step-content">
+            <div class="wf-step-name">Telegram + Gmail Delivery</div>
+            <div class="wf-step-detail">Summary, 3 charts, full report, email</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily Spike Alert -->
+    <div class="workflow-card">
+      <div class="wf-title">Daily Spike Alert</div>
+      <div class="wf-badge daily">n8n &middot; DAILY</div>
+      <div class="wf-steps">
+        <div class="wf-step">
+          <div class="wf-connector">
+            <div class="wf-dot schedule"></div>
+            <div class="wf-line"></div>
+          </div>
+          <div class="wf-step-content">
+            <div class="wf-step-name">Schedule Trigger</div>
+            <div class="wf-step-detail">Every day at 8:00 AM (Asia/Almaty)</div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-connector">
+            <div class="wf-dot"></div>
+            <div class="wf-line"></div>
+          </div>
+          <div class="wf-step-content">
+            <div class="wf-step-name">spike_checker.py</div>
+            <div class="wf-step-detail">Detect anomalies across platforms</div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-connector">
+            <div class="wf-dot condition"></div>
+            <div class="wf-line"></div>
+          </div>
+          <div class="wf-step-content">
+            <div class="wf-step-name">Spike Detected?</div>
+            <div class="wf-step-detail">IF spike &gt; 2x rolling average</div>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-connector">
+            <div class="wf-dot alert"></div>
+          </div>
+          <div class="wf-step-content">
+            <div class="wf-step-name">Telegram Alert &#x1F6A8;</div>
+            <div class="wf-step-detail">Immediate spike notification with details</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- DELIVERY ENDPOINTS                          -->
+<!-- ════════════════════════════════════════════ -->
+<div class="delivery-section">
+  <div class="delivery-label">Delivery Endpoints</div>
+  <div class="delivery-row">
+    <div class="delivery-box">
+      <div class="delivery-icon">&#x1F916;</div>
+      <div class="delivery-name">Telegram Bot</div>
+      <div class="delivery-target">Growth Team Chat</div>
+    </div>
+    <div class="delivery-box">
+      <div class="delivery-icon">&#x2709;&#xFE0F;</div>
+      <div class="delivery-name">Gmail</div>
+      <div class="delivery-target">growth-team@company.com</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════ -->
+<!-- LEGEND                                      -->
+<!-- ════════════════════════════════════════════ -->
+<div class="legend">
+  <div class="legend-item">
+    <div class="legend-dot green"></div>
+    <span class="legend-label">Automated steps</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot yellow"></div>
+    <span class="legend-label">Human review steps</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot blue"></div>
+    <span class="legend-label">External APIs</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot purple"></div>
+    <span class="legend-label">Delivery endpoints</span>
+  </div>
+</div>
+
+<div class="footer">
+  Claude Growth Intelligence &middot; HackNU 2026 &middot; Architecture Diagram v1.0
+</div>
+
+</body>
+</html>

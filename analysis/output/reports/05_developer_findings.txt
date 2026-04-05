@@ -1,0 +1,117 @@
+============================================================
+1. CUMULATIVE STAR GROWTH
+============================================================
+  anthropics/anthropic-cookbook
+    Total stars: 37363
+    Growth rate: 1181 stars/month
+    Peak velocity: 2025-10 (6232 stars)
+  anthropics/anthropic-sdk-python
+    Total stars: 3125
+    Growth rate: 80 stars/month
+    Peak velocity: 2026-03 (235 stars)
+  anthropics/anthropic-sdk-typescript
+    Total stars: 1811
+    Growth rate: 47 stars/month
+    Peak velocity: 2026-03 (137 stars)
+
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/05_cumulative_stars.png
+
+============================================================
+2. STAR VELOCITY SPIKES vs REDDIT/HN SPIKES
+============================================================
+  GitHub star spike weeks: 25
+  Reddit/HN spike weeks: 17
+  Matched spike pairs (within ±14/+30 days): 12
+  Average lag (Reddit/HN spike -> GitHub star spike): 7.8 days
+  -> GitHub stars spike ~8 days AFTER Reddit/HN buzz
+
+============================================================
+3. COOKBOOK VS SDK RATIO
+============================================================
+  First ratio: 0.05
+  Last ratio:  11.96
+  Trend: INCREASING (more explorers relative to builders)
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/05_cookbook_sdk_ratio.png
+
+============================================================
+4. COMMUNITY REPO GROWTH
+============================================================
+  Total community repos: 298
+  Total stars across all repos: 627,133
+
+  Top 10 languages by total stars:
+    Python                  323,674
+    TypeScript              155,212
+    Jupyter Notebook         54,743
+    JavaScript               46,009
+    Rust                      7,674
+    Go                        7,310
+    Ruby                      4,296
+    Shell                     3,637
+    Swift                     3,636
+    PHP                       1,806
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/05_repo_languages.png
+
+  Use-case keyword frequency in repo descriptions:
+    api              154
+    agent             36
+    coding            15
+    assistant         14
+    rag                9
+    automation         6
+    chatbot            2
+    wrapper            2
+
+============================================================
+5. ISSUE SENTIMENT AND VOLUME
+============================================================
+  Total issues: 736
+  Computing TextBlob sentiment on issue title+body...
+  Mean issue sentiment: -0.0009
+  Issue volume growth (last/first 3 months): 17.0x
+  Star velocity growth (last/first 3 months): 106.3x
+  -> Issues growing SLOWER than stars
+
+  Top 10 keywords in issue titles:
+    tool                  100
+    claude                 86
+    anthropic              73
+    error                  72
+    api                    72
+    sdk                    60
+    streaming              51
+    support                44
+    bedrock                39
+    request                37
+
+============================================================
+6. SHOW HN RATIO OVER TIME
+============================================================
+  Earliest month (2023-01): show_ratio=14.3% (1/7)
+  Latest month  (2026-04):  show_ratio=29.4% (15/51)
+  -> Show HN ratio INCREASING: more builders relative to evaluators
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/05_show_hn_ratio.png
+
+============================================================
+SUMMARY
+============================================================
+
+  Stars per repo & growth:
+    anthropics/anthropic-cookbook: 37,363 stars, 1181/month
+    anthropics/anthropic-sdk-python: 3,125 stars, 80/month
+    anthropics/anthropic-sdk-typescript: 1,811 stars, 47/month
+
+  Peak star velocity week per repo:
+    anthropics/anthropic-cookbook: 2025-10 (6232 stars)
+    anthropics/anthropic-sdk-python: 2026-03 (235 stars)
+    anthropics/anthropic-sdk-typescript: 2026-03 (137 stars)
+
+  Avg lag Reddit/HN spike -> GitHub star spike: 7.8 days
+
+  Cookbook/SDK ratio trend: INCREASING (more explorers relative to builders)
+
+  Top 3 use-case clusters: api, agent, coding
+
+  Most common issue keywords: tool, claude, anthropic, error, api
+
+  Show HN ratio: 2023-01=14.3% -> 2026-04=29.4%

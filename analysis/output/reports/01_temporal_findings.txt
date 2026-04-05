@@ -1,0 +1,109 @@
+============================================================
+1. MONTHLY EVENT VOLUME
+============================================================
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/01_monthly_volume.png
+
+  Peak month per platform:
+    github          -> 2025-10  (6408 events)
+    reddit          -> 2026-03  (3051 events)
+    hackernews      -> 2026-02  (482 events)
+    youtube         -> 2026-03  (80 events)
+
+============================================================
+2. GITHUB STAR ACCELERATION
+============================================================
+  anthropics/anthropic-cookbook: 37363 total stars
+  anthropics/anthropic-sdk-python: 3125 total stars
+  anthropics/anthropic-sdk-typescript: 1811 total stars
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/01_github_star_curve.png
+
+============================================================
+3. SPIKE DETECTION
+============================================================
+
+  REDDIT - Top 10 spike weeks:
+    Week Start   Count   4wk Avg   Ratio
+    2026-03-23     879     429.5     2.0x
+    2024-03-04     339       6.0    56.5x
+    2025-02-24     254      44.0     5.8x
+    2025-05-19     186      39.5     4.7x
+    2024-06-24     162      53.8     3.0x
+    2024-06-17     156      24.0     6.5x
+    2024-10-21     145      28.5     5.1x
+    2023-07-10      30       2.8    10.9x
+    2023-11-20      26       7.2     3.6x
+    2023-07-17      23       8.5     2.7x
+
+  HACKERNEWS - Top 10 spike weeks:
+    Week Start   Count   4wk Avg   Ratio
+    2026-02-23     198      88.2     2.2x
+    2025-06-02      42      19.5     2.2x
+    2025-05-19      33      14.5     2.3x
+    2024-03-04      24       2.8     8.7x
+    2025-02-24      22       6.2     3.5x
+    2024-06-17      15       5.0     3.0x
+    2025-01-20      15       6.5     2.3x
+    2023-07-10      14       2.2     6.2x
+    2023-11-20      14       2.5     5.6x
+    2024-05-27      10       4.5     2.2x
+
+  Total spike events detected: 35
+
+============================================================
+4. PLATFORM LAG ANALYSIS
+============================================================
+
+  Spike Platform    Spike Week   GH Stars Spike?     YT Spike?   First Mover
+  ---------------------------------------------------------------------------
+  reddit            2023-01-02                No            No        reddit
+  reddit            2023-01-09                No            No        reddit
+  reddit            2023-01-30                No            No        reddit
+  reddit            2023-03-13  Yes (2023-03-19)            No        reddit
+  reddit            2023-05-01  Yes (2023-05-14)            No        reddit
+  reddit            2023-05-08  Yes (2023-05-14)            No        reddit
+  reddit            2023-07-10  Yes (2023-07-16)            No        reddit
+  reddit            2023-07-17  Yes (2023-07-16)            No  github_stars
+  reddit            2023-09-04                No            No        reddit
+  reddit            2023-11-20                No            No        reddit
+  reddit            2024-03-04  Yes (2024-02-25)            No  github_stars
+  reddit            2024-06-17  Yes (2024-06-30)            No        reddit
+  reddit            2024-06-24  Yes (2024-06-30)            No        reddit
+  reddit            2024-10-21                No            No        reddit
+  reddit            2025-02-24  Yes (2025-03-02)            No        reddit
+  reddit            2025-05-19  Yes (2025-06-01)            No        reddit
+  reddit            2026-03-23                No            No        reddit
+  hackernews        2023-01-09                No            No    hackernews
+  hackernews        2023-01-30                No            No    hackernews
+  hackernews        2023-03-13  Yes (2023-03-19)            No    hackernews
+  hackernews        2023-07-10  Yes (2023-07-16)            No    hackernews
+  hackernews        2023-09-25  Yes (2023-09-24)            No  github_stars
+  hackernews        2023-11-20                No            No    hackernews
+  hackernews        2024-01-08                No            No    hackernews
+  hackernews        2024-03-04  Yes (2024-02-25)            No  github_stars
+  hackernews        2024-05-13                No            No    hackernews
+  hackernews        2024-05-27                No            No    hackernews
+  hackernews        2024-06-17  Yes (2024-06-30)            No    hackernews
+  hackernews        2024-10-07  Yes (2024-09-29)            No  github_stars
+  hackernews        2024-10-14                No            No    hackernews
+  hackernews        2025-01-20                No            No    hackernews
+  hackernews        2025-02-24  Yes (2025-03-02)            No    hackernews
+  hackernews        2025-05-19  Yes (2025-06-01)            No    hackernews
+  hackernews        2025-06-02  Yes (2025-06-01)            No  github_stars
+  hackernews        2026-02-23                No            No    hackernews
+
+============================================================
+SUMMARY
+============================================================
+  Biggest spike week:  2026-03-23  (reddit, 879 events)
+  Total spike events:  35
+  Avg weeks between spikes:  4.9
+  Most frequent first mover:  reddit (15 times)
+    reddit: 15
+    hackernews: 14
+    github_stars: 6
+
+  Peak month per platform:
+    github          -> 2025-10  (6408 events)
+    reddit          -> 2026-03  (3051 events)
+    hackernews      -> 2026-02  (482 events)
+    youtube         -> 2026-03  (80 events)

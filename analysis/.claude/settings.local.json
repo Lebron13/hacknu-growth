@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ln -sf /Users/damir/Downloads/hacknu-growth/scrapers/data/processed/unified_events.csv /Users/damir/Downloads/hacknu-growth/analysis/data/processed/unified_events.csv)",
+      "Bash(ln -sf /Users/damir/Downloads/hacknu-growth/scrapers/data/raw/github_star_timeline.csv /Users/damir/Downloads/hacknu-growth/analysis/data/raw/github_star_timeline.csv)",
+      "Bash(python analysis/analysis/01_temporal_analysis.py)",
+      "Bash(python3 analysis/analysis/01_temporal_analysis.py)",
+      "Bash(ls -la /Users/damir/Downloads/hacknu-growth/analysis/output/charts/01_*.png /Users/damir/Downloads/hacknu-growth/analysis/output/reports/01_*.txt)",
+      "Bash(python3 analysis/analysis/02_content_format.py)",
+      "Bash(python3 -c \":*)",
+      "Bash(python3 analysis/analysis/03_crossover_analysis.py)",
+      "Bash(ln -sf /Users/damir/Downloads/hacknu-growth/scrapers/data/raw/hn_comments.csv /Users/damir/Downloads/hacknu-growth/analysis/data/raw/hn_comments.csv)",
+      "Bash(ln -sf /Users/damir/Downloads/hacknu-growth/scrapers/data/raw/hn_stories.csv /Users/damir/Downloads/hacknu-growth/analysis/data/raw/hn_stories.csv)",
+      "Bash(python3 -c \"import textblob; print\\(''textblob ok''\\)\")",
+      "Bash(python3 -c \"from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer; print\\(''vader ok''\\)\")",
+      "Bash(python3 analysis/analysis/04_sentiment_trajectory.py)",
+      "Bash(ln -sf /Users/damir/Downloads/hacknu-growth/scrapers/data/raw/github_repos.csv /Users/damir/Downloads/hacknu-growth/analysis/data/raw/github_repos.csv)",
+      "Bash(ln -sf /Users/damir/Downloads/hacknu-growth/scrapers/data/raw/github_issues.csv /Users/damir/Downloads/hacknu-growth/analysis/data/raw/github_issues.csv)",
+      "Bash(python3 analysis/analysis/05_developer_adoption.py)",
+      "Bash(python3 -c \"import anthropic; print\\(anthropic.__version__\\)\")",
+      "Bash(python3 -c \"from dotenv import load_dotenv; print\\(''dotenv ok''\\)\")",
+      "Bash(ls /Users/damir/Downloads/hacknu-growth/.venv*/bin/python3)",
+      "Bash(/Users/damir/Downloads/hacknu-growth/.venv/bin/python3 -c \"import anthropic; print\\(anthropic.__version__\\)\")",
+      "Bash(/Users/damir/Downloads/hacknu-growth/.venv-1/bin/python3 -c \"import anthropic; print\\(anthropic.__version__\\)\")",
+      "Bash(/Users/damir/Downloads/hacknu-growth/.venv/bin/python3 -c \"from dotenv import load_dotenv; print\\(''ok''\\)\")",
+      "Bash(.venv/bin/python3 analysis/analysis/06_generate_report.py)",
+      "Bash(.venv/bin/python3 -c \":*)",
+      "Bash(python3 run_all.py --dry-run)",
+      "Bash(/Users/damir/Downloads/hacknu-growth/.venv/bin/python3 run_all.py)",
+      "Bash(python3 analysis/spike_checker.py)",
+      "Bash(echo \"EXIT CODE: $?\")",
+      "Bash(python3 analysis/spike_checker.py --summary)"
+    ]
+  }
+}

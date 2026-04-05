@@ -1,0 +1,122 @@
+============================================================
+1. SUBREDDIT TIER CLASSIFICATION
+============================================================
+  Total posts with a tier: 14153
+  Tier breakdown:
+    ai_native        12289
+    professional       938
+    developer          926
+
+============================================================
+2. ENGAGEMENT BY TIER
+============================================================
+              total_posts  mean_score  mean_comments  total_engagement  engagement_per_post
+tier                                                                                       
+ai_native           12289   41.262511      13.470665            507075            41.262511
+developer             926   13.431965       7.333693             12438            13.431965
+professional          938  413.995736      24.883795            388328           413.995736
+
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/03_tier_engagement.png
+
+============================================================
+3. CROSSOVER POST DETECTION
+============================================================
+  AI-native median score: 1.0
+  Crossover posts: 462 (3.3% of tiered posts)
+
+  Top 20 crossover posts:
+    #    Score  Subreddit                 Title
+  ------------------------------------------------------------------------------------------
+    1    64980  todayilearned             TIL After Jean-Claude Van Damme's biggest movie hit (Timecop
+    2    37373  technology                Claude hits No. 1 on App Store as ChatGPT users defect in sh
+    3    34138  technology                Grieving family uses AI chatbot to cut hospital bill from $1
+    4    33212  todayilearned             TIL that a main reason historians are sure Frederick the Gre
+    5    20987  technology                Anthropic's Claude hits No. 2 on Apple's top free apps list 
+    6    17100  technology                Claude Code deletes developers' production setup, including 
+    7    16531  technology                Claude down: Anthropic AI not working in major outage
+    8    15130  todayilearned             TIL that after Claude Monet had cataract surgery, he could s
+    9    13465  technology                Trump’s new tariff math looks a lot like ChatGPT’s | ChatGPT
+   10    11275  technology                Anthropic issues copyright takedown requests to remove 8,000
+   11    10481  todayilearned             TIL the human eye is capable of seeing some ultra-violet lig
+   12     9453  todayilearned             TIL that Jean-Claude Van Damme was originally casted as the 
+   13     8685  technology                The Pentagon’s Claude Use in Iran Is a Reminder that Anthrop
+   14     6479  todayilearned             TIL Jean-Claude Romand pretended to work for the World Healt
+   15     6153  todayilearned             TIL that before the atomic bomb attack on Hiroshima, a B29 w
+   16     5269  todayilearned             TIL that painter Claude Monet had the lens of his eyes remov
+   17     4461  technology                Entire Claude Code CLI source code leaks thanks to exposed m
+   18     3800  technology                ChatGPT, Gemini, and other chatbots helped teens plan shooti
+   19     3652  todayilearned             TIL of Irina Margareta Nistor, a Romanian woman that dubbed 
+   20     3319  technology                Sam Altman got exceptionally testy over Claude Super Bowl ad
+
+============================================================
+4. CROSSOVER TIMING
+============================================================
+  Crossover spikes that LEAD ai_native:  6
+  Crossover spikes that LAG ai_native:   4
+  Crossover spikes SAME week as ai_native: 9
+  Verdict: Crossover spikes tend to LEAD ai_native spikes
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/03_crossover_timing.png
+
+============================================================
+5. CROSSPOST ANALYSIS
+============================================================
+  Crossposts: 283
+  Non-crossposts: 13870
+
+  Origin subreddits (crosspost_parent_subreddit):
+    ClaudeAI                         71
+    LocalLLaMA                       17
+    singularity                      11
+    ChatGPT                           9
+    AgentsOfAI                        8
+    claudexplorers                    7
+    OpenAI                            6
+    Bard                              5
+    GenAI4all                         5
+    ArtificialInteligence             5
+
+  Landing subreddits (subreddit where crosspost appears):
+    ChatGPT                         124
+    singularity                     110
+    ClaudeAI                         21
+    programming                      16
+    technology                        6
+    MachineLearning                   3
+    artificial                        1
+    Entrepreneur                      1
+    OpenAI                            1
+
+  Avg score (crossposts):     21.5
+  Avg score (non-crossposts): 65.0
+  Ratio: 0.33x
+
+============================================================
+6. ESCAPE RATE METRIC
+============================================================
+  Escape rate 2023-01: 17.6%
+  Escape rate 2026-04:  6.1%
+  Change: -11.5%
+  -> Escape rate is SHRINKING: Claude discussion is consolidating in AI communities
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/03_escape_rate.png
+
+============================================================
+SUMMARY
+============================================================
+  Total crossover posts: 462 (3.3% of tiered)
+
+  Mean score by tier:
+    ai_native           41.3
+    developer           13.4
+    professional       414.0
+
+  Escape rate earliest (2023-01): 17.6%
+  Escape rate latest  (2026-04):  6.1%
+
+  Top 5 crossover subreddits by mean score:
+    technology                mean=  1741.7  n=112
+    todayilearned             mean=   743.6  n=259
+    programming               mean=   185.8  n=37
+    webdev                    mean=   157.9  n=22
+    cscareerquestions         mean=   136.8  n=12
+
+  Lead/lag verdict: Crossover spikes tend to LEAD ai_native spikes

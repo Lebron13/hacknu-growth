@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 reddit_arctic_shift.py)",
+      "Bash(python3 -c \":*)",
+      "Bash(export PYTHONWARNINGS=ignore)",
+      "Bash(python3 hn_algolia.py)",
+      "Bash(python3 github_scraper.py)",
+      "Bash(kill 20608)",
+      "Bash(pip3 install:*)",
+      "Bash(python3 youtube_scraper.py)",
+      "Bash(python3 -m playwright install chromium)",
+      "Bash(python3 g2_scraper.py)",
+      "Bash(python3 twitter_scraper.py)",
+      "Bash(ls -la /Users/damir/Downloads/hacknu-growth/scrapers/data/raw/*.csv)",
+      "Bash(python3 process_unified.py)"
+    ]
+  }
+}

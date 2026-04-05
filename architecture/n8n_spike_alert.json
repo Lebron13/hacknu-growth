@@ -1,0 +1,173 @@
+{
+  "name": "Claude Growth Intelligence — Spike Alert",
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Daily Spike Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-2",
+      "name": "Run Spike Detector",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [250, 0],
+      "parameters": {
+        "command": "python analysis/spike_checker.py",
+        "cwd": "/full/path"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "node-3",
+      "name": "Spike Detected?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [500, 0],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-1",
+              "leftValue": "={{ $node[\"Run Spike Detector\"].json.exitCode }}",
+              "rightValue": 2,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "node-4",
+      "name": "Parse Spike Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [750, -100],
+      "parameters": {
+        "mode": "jsonOutput",
+        "jsonOutput": "={{ JSON.parse($node[\"Run Spike Detector\"].json.stdout) }}"
+      }
+    },
+    {
+      "id": "node-5",
+      "name": "Send Spike Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1000, -100],
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "🚨 *SPIKE ALERT — Something Is Happening Now*\n\n*Platform:* {{ $node[\"Parse Spike Data\"].json.platform }}\n*Current week:* {{ $node[\"Parse Spike Data\"].json.current_week }} events\n*Rolling average:* {{ $node[\"Parse Spike Data\"].json.rolling_average }} events\n*Multiplier:* {{ $node[\"Parse Spike Data\"].json.multiplier }}x above normal\n\n{{ $node[\"Parse Spike Data\"].json.alert_message }}\n\n*Detected at:* {{ $node[\"Parse Spike Data\"].json.detected_at }}\n\n⚡ Check dashboard immediately.\nRun manual analysis to identify cause.",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        },
+        "operation": "sendMessage"
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "id": "node-6",
+      "name": "No Spike — Do Nothing",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [750, 150],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Daily Spike Check": {
+      "main": [
+        [
+          {
+            "node": "Run Spike Detector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Spike Detector": {
+      "main": [
+        [
+          {
+            "node": "Spike Detected?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spike Detected?": {
+      "main": [
+        [
+          {
+            "node": "Parse Spike Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Spike — Do Nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Spike Data": {
+      "main": [
+        [
+          {
+            "node": "Send Spike Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Almaty",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "growth-intelligence"
+    },
+    {
+      "name": "spike-alert"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2026-04-05T00:00:00.000Z",
+  "versionId": "1"
+}

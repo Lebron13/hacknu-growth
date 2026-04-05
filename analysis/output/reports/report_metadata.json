@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-04-05T00:22:39.886492+00:00",
+  "total_events_analyzed": 59481,
+  "platforms_covered": [
+    "reddit",
+    "hackernews",
+    "github",
+    "youtube",
+    "twitter"
+  ],
+  "model_used": "claude-sonnet-4-20250514",
+  "findings_files_used": [
+    "01_temporal_findings.txt",
+    "02_content_findings.txt",
+    "03_crossover_findings.txt",
+    "04_sentiment_findings.txt",
+    "05_developer_findings.txt"
+  ],
+  "input_tokens": 7307,
+  "output_tokens": 1520
+}

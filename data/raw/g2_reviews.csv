@@ -1,0 +1,6 @@
+review_id,review_date,star_rating,reviewer_title,reviewer_company_size,use_case,pros_text,cons_text,verified
+g2_001,2024-03-15,5,Head of Engineering,51-200,Code generation,Best in class for long document understanding and nuanced reasoning,Pricing at enterprise scale adds up quickly,True
+g2_002,2024-06-22,5,CTO,11-50,Document analysis,Constitutional AI approach gives us confidence for enterprise deployment,Occasionally too conservative with content,True
+g2_003,2024-09-10,4,VP Product,201-1000,Content writing,Response quality is noticeably more thoughtful than competitor models,Context window fills up on very long codebases,True
+g2_004,2024-11-03,5,ML Engineer,1001-5000,Research,API reliability and latency are excellent for production workloads,No image generation capability,True
+g2_005,2025-01-18,4,Director of Operations,5000+,Customer support,Claude Artifacts transformed how our team prototypes and ships,Wish there were more granular rate limit controls,False

@@ -1,0 +1,94 @@
+============================================================
+1. REDDIT FORMAT PERFORMANCE
+============================================================
+                 mean_score  median_score  mean_comments  top10_threshold  count
+post_type_clean                                                                 
+link             143.360366           1.0      16.324672            125.0   3502
+image            104.981535           1.0      23.780150            267.0   1733
+video             73.160079           1.0      18.389328            222.0    506
+text              22.211246           1.0      10.459819             16.0   8412
+
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/02_reddit_format.png
+
+============================================================
+2. REDDIT TITLE PATTERN ANALYSIS
+============================================================
+
+  Pattern frequencies in top 100 Reddit posts:
+    Contains a number                              32
+    Mentions GPT-4/ChatGPT/Gemini                  12
+    Contains "vs" / "versus"                        2
+    Starts with a question                          2
+    "why I switched" / "switched from"              0
+    Contains "better than"                          0
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/02_title_patterns.png
+
+============================================================
+3. YOUTUBE FORMAT PERFORMANCE
+============================================================
+                   mean_vps  median_vps     mean_views  count
+duration_bucket                                              
+Short (<1m)       32.877878    7.194706  242577.421053     19
+Medium (1-10m)    44.231262    0.275824  257369.076923     78
+Long (10-30m)      1.444897    0.274258  123128.252427    103
+Very Long (>30m)   0.658498    0.394630  218768.103448     29
+
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/02_youtube_duration.png
+
+============================================================
+4. YOUTUBE INTENT PERFORMANCE
+============================================================
+             mean_views  mean_engagement   mean_vps  count
+intent_list                                               
+critique      307439.28         0.021902  74.903765     50
+review        335104.48         0.022515  12.426926     50
+use_case      220864.58         0.026113  11.510141     50
+tutorial      150883.56         0.026979   7.849086     50
+comparison    144714.12         0.027888   6.557099     50
+news          196450.20         0.022525   1.107136     50
+
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/02_youtube_intent.png
+
+============================================================
+5. TOP PERFORMING CONTENT
+============================================================
+
+    #  Platform           Date    Engagement  Text (first 100 chars)
+  -----------------------------------------------------------------------------------------------
+    1  reddit       2018-10-07        1.0000  TIL After Jean-Claude Van Damme's biggest movie hit (Timecop 1994), he was offered a 3 picture deal 
+    2  youtube      2026-02-16        0.8000  Claude vs ChatGPT for Business: Which AI Can You Actually Trust? Most AI comparisons focus on creati
+    3  youtube      2026-03-30        0.6021  Claude AI wird dein Leben verändern 🤯 besser als ChatGPT? Ist Claude AI besser als ChatGPT und Googl
+    4  reddit       2026-03-01        0.5406  Claude hits No. 1 on App Store as ChatGPT users defect in show of support for Anthropic's Pentagon s
+    5  reddit       2025-10-29        0.4991  Grieving family uses AI chatbot to cut hospital bill from $195,000 to $33,000 — family says Claude h
+    6  youtube      2026-04-03        0.4964  Claude Leaks its Source Code… then Files Copyright Claim Anthropic have leaked their own AI's source
+    7  reddit       2023-02-01        0.4651  TIL that a main reason historians are sure Frederick the Great was gay is on July 1750, the Prussian
+    8  youtube      2026-04-03        0.4510  NEW Canva + Claude AI Can Start a FACELESS YOUTUBE CHANNEL (Tutorial) This video shows you how AI ca
+    9  youtube      2026-04-02        0.4291  When AIs act emotional AI models sometimes act like they have emotions—why? We studied one of our re
+   10  youtube      2025-12-11        0.3762  ChatGPT vs Gemini vs Claude Make Geometry Dash From Scratch I made 3 AIs create Geometry Dash from s
+   11  youtube      2026-04-01        0.3751  Library of over 380 Claude Code Skills 🚀 AI Coding Tools #AI #Claude #Coding #DevTools #automation E
+   12  reddit       2026-02-28        0.3406  Cancel your ChatGPT Plus, burn their compute on the way out, and switch to Claude OpenAI just made a
+   13  youtube      2026-04-01        0.3394  بناء موقع احترافي بالـ AI ف 2026 — Claude Code شرح كامل للمبتدئين 🚀 واش بغيتي تبني Site أو Applicati
+   14  youtube      2026-03-19        0.3343  Bernie vs. Claude I spoke to Anthropic's AI agent Claude about AI collecting massive amounts of pers
+   15  youtube      2026-02-11        0.3179  The new Claude just generated the worst C compiler ever... A quick look at Claude's generated C comp
+   16  youtube      2026-03-01        0.3131  Why has the military banned Claude AI?
+   17  youtube      2025-12-09        0.3121  ChatGPT vs Gemini vs Claude Make FNAF From Scratch We made Five Nights at Freddy's From Scratch usin
+   18  reddit       2026-02-28        0.3101  Anthropic's Claude hits No. 2 on Apple's top free apps list after Pentagon rejection
+   19  youtube      2026-04-01        0.3098  Claude Code AI Just Changed YouTube Forever! (Tutorial) Create thumbnails with Higgsfield: https://h
+   20  youtube      2026-03-29        0.3095  Claude Code Just Changed YouTube Videos Forever (Tutorial) Join My Community: https://dannywhy.com/ 
+
+============================================================
+SWITCHING-TOPIC ENGAGEMENT
+============================================================
+  Switching-topic posts avg engagement:     0.002196
+  Non-switching-topic posts avg engagement: 0.003493
+  Ratio (switching / non-switching):        0.63x
+
+============================================================
+SUMMARY
+============================================================
+  Best Reddit post type:           link (avg score 143)
+  Most common title pattern (top 100): Contains a number (32)
+  Best YT duration bucket (VPS):   Medium (1-10m) (44.23)
+  Best YT intent (VPS):            critique (74.90)
+  Switching-topic avg engagement:   0.002196
+  Non-switching avg engagement:     0.003493

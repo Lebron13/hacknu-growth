@@ -1,0 +1,68 @@
+============================================================
+1. PLATFORM SENTIMENT OVER TIME
+============================================================
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/04_sentiment_timeline.png
+  Reddit sentiment LEADS HN by ~1 month(s) (corr=0.351)
+  Overall Reddit sentiment trend: DECLINING (0.1043 -> 0.0960)
+  Most positive platform: reddit (0.0926)
+  Most negative platform: hackernews (0.0428)
+
+============================================================
+2. TOPIC SENTIMENT COMPARISON
+============================================================
+  coding          mean_sentiment= 0.0646  n=8991
+  writing         mean_sentiment= 0.1236  n=1143
+  switching       mean_sentiment= 0.1305  n=1160
+  enterprise      mean_sentiment= 0.1013  n=1680
+  complaint       mean_sentiment= 0.0741  n=2006
+  praise          mean_sentiment= 0.2300  n=1748
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/04_topic_sentiment.png
+
+============================================================
+3. SWITCHING POST ENGAGEMENT
+============================================================
+  Switching=True  mean_engagement=0.002054  mean_reach=1314.34
+  Switching=False mean_engagement=0.001642  mean_reach=684.09
+  Switching engagement ratio: 1.25x
+
+============================================================
+4. COMPLAINT VS PRAISE ENGAGEMENT
+============================================================
+  Complaint mean engagement: 0.001330
+  Praise mean engagement:    0.002549
+  Baseline mean engagement:  0.001651
+  Complaint / Praise ratio:  0.52x
+  -> Praise drives MORE engagement than complaints
+
+============================================================
+5. HN COMMENT SENTIMENT (TextBlob)
+============================================================
+  Computing TextBlob sentiment on 26003 comments...
+  Stories matched: 50
+  Correlation (story points vs mean comment sentiment): 0.198
+  -> Higher-point stories tend to have more POSITIVE comments
+  Saved /Users/damir/Downloads/hacknu-growth/analysis/output/charts/04_hn_comment_sentiment.png
+
+============================================================
+6. SENTIMENT AROUND LAUNCH EVENTS
+============================================================
+
+  Launch                         Before     After     Delta  Direction
+  ----------------------------------------------------------------------
+  Claude 1                       0.0338    0.1102   +0.0764  IMPROVED
+  Claude 2                       0.0622    0.0585   -0.0036  WORSENED
+  Claude 3                       0.1067    0.1109   +0.0041  IMPROVED
+  Claude 3.5 + Artifacts         0.1344    0.1134   -0.0210  WORSENED
+  Computer Use                   0.1110    0.0787   -0.0322  WORSENED
+  Claude 3.7                     0.0983    0.1025   +0.0042  IMPROVED
+
+============================================================
+SUMMARY
+============================================================
+  Overall sentiment trend: DECLINING
+  Most positive platform:  reddit (0.0926)
+  Most negative platform:  hackernews (0.0428)
+  Switching engagement ratio vs baseline: 1.25x
+  Complaint / Praise engagement ratio:    0.52x
+  Biggest sentiment improvement after:     Claude 1 (+0.0764)
+  Reddit leads HN in sentiment by ~4 weeks

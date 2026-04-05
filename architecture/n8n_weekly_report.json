@@ -1,0 +1,412 @@
+{
+  "name": "Claude Growth Intelligence — Weekly Report",
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Every Monday 9am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1"
+            }
+          ]
+        }
+      },
+      "notesInFlow": true,
+      "notes": "Fires every Monday at 9:00 AM Asia/Almaty"
+    },
+    {
+      "id": "node-2",
+      "name": "Run Full Pipeline",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [250, 0],
+      "parameters": {
+        "command": "python /full/path/analysis/run_all.py",
+        "cwd": "/full/path"
+      },
+      "onError": "continueRegularOutput",
+      "notesInFlow": false
+    },
+    {
+      "id": "node-3",
+      "name": "Pipeline Succeeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [500, 0],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-1",
+              "leftValue": "={{ $node[\"Run Full Pipeline\"].json.exitCode }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "node-4",
+      "name": "Get Weekly Summary",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [750, -100],
+      "parameters": {
+        "command": "python analysis/spike_checker.py --summary",
+        "cwd": "/full/path"
+      }
+    },
+    {
+      "id": "node-5",
+      "name": "Read Report",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [750, 100],
+      "parameters": {
+        "filePath": "output/reports/playbook_analysis.md"
+      }
+    },
+    {
+      "id": "node-6",
+      "name": "Read Top Charts",
+      "type": "n8n-nodes-base.readBinaryFiles",
+      "typeVersion": 1,
+      "position": [750, 300],
+      "parameters": {
+        "fileSelector": "output/charts/01_monthly_volume.png,output/charts/03_tier_engagement.png,output/charts/05_cumulative_stars.png"
+      }
+    },
+    {
+      "id": "node-7",
+      "name": "Send Telegram Summary",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1050, -200],
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "📊 *Claude Growth Intelligence — Weekly Report*\n\n*Period:* {{ $node[\"Get Weekly Summary\"].json.period }}\n\n*Platform Changes (7-day):*\nReddit: {{ $node[\"Get Weekly Summary\"].json.platforms.reddit.change_pct }}%\nHN: {{ $node[\"Get Weekly Summary\"].json.platforms.hackernews.change_pct }}%\nGitHub: {{ $node[\"Get Weekly Summary\"].json.platforms.github.change_pct }}%\nYouTube: {{ $node[\"Get Weekly Summary\"].json.platforms.youtube.change_pct }}%\n\n*Top Insight:* {{ $node[\"Get Weekly Summary\"].json.top_insight }}\n\nFull report and charts attached below 👇",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        },
+        "operation": "sendMessage"
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "id": "node-8",
+      "name": "Send Chart 1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1300, -300],
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "operation": "sendPhoto",
+        "binaryData": true,
+        "binaryPropertyName": "data_0",
+        "additionalFields": {
+          "caption": "Monthly volume by platform"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "id": "node-9",
+      "name": "Send Chart 2",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1550, -300],
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "operation": "sendPhoto",
+        "binaryData": true,
+        "binaryPropertyName": "data_1",
+        "additionalFields": {
+          "caption": "Community tier engagement"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "id": "node-10",
+      "name": "Send Chart 3",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1800, -300],
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "operation": "sendPhoto",
+        "binaryData": true,
+        "binaryPropertyName": "data_2",
+        "additionalFields": {
+          "caption": "GitHub adoption curve"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "id": "node-11",
+      "name": "Send Full Report",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [2050, -100],
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "operation": "sendDocument",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "additionalFields": {
+          "caption": "Full playbook analysis report"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "id": "node-12",
+      "name": "Send Email Report",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [2050, 100],
+      "parameters": {
+        "sendTo": "growth-team@company.com",
+        "subject": "=Claude Growth Intelligence — Weekly Report {{ $now.toFormat('yyyy-MM-dd') }}",
+        "emailType": "html",
+        "message": "<h2>Weekly Growth Intelligence Report</h2>\n<p><strong>Period:</strong> {{ $node[\"Get Weekly Summary\"].json.period }}</p>\n<h3>Platform Changes (7-day)</h3>\n<table>\n<tr><td>Reddit</td><td>{{ $node[\"Get Weekly Summary\"].json.platforms.reddit.change_pct }}%</td></tr>\n<tr><td>Hacker News</td><td>{{ $node[\"Get Weekly Summary\"].json.platforms.hackernews.change_pct }}%</td></tr>\n<tr><td>GitHub</td><td>{{ $node[\"Get Weekly Summary\"].json.platforms.github.change_pct }}%</td></tr>\n<tr><td>YouTube</td><td>{{ $node[\"Get Weekly Summary\"].json.platforms.youtube.change_pct }}%</td></tr>\n</table>\n<h3>Top Insight</h3>\n<p>{{ $node[\"Get Weekly Summary\"].json.top_insight }}</p>\n<p>Full report and charts attached.</p>",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "id": "node-13",
+      "name": "Send Error Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [750, 500],
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "🔴 *Pipeline Failed — Manual Check Required*\n\nThe weekly Claude growth pipeline failed on {{ $now.toFormat('yyyy-MM-dd HH:mm') }}.\n\nError: {{ $node[\"Run Full Pipeline\"].json.stderr }}\n\nAction required: Check server and re-run manually.",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        },
+        "operation": "sendMessage"
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every Monday 9am": {
+      "main": [
+        [
+          {
+            "node": "Run Full Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Full Pipeline": {
+      "main": [
+        [
+          {
+            "node": "Pipeline Succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pipeline Succeeded?": {
+      "main": [
+        [
+          {
+            "node": "Get Weekly Summary",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Report",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Top Charts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Weekly Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Chart 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Chart 1": {
+      "main": [
+        [
+          {
+            "node": "Send Chart 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Chart 2": {
+      "main": [
+        [
+          {
+            "node": "Send Chart 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Chart 3": {
+      "main": [
+        [
+          {
+            "node": "Send Full Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Report": {
+      "main": [
+        [
+          {
+            "node": "Send Full Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Top Charts": {
+      "main": [
+        [
+          {
+            "node": "Send Chart 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Full Report": {
+      "main": [
+        [
+          {
+            "node": "Send Email Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Almaty",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "growth-intelligence"
+    },
+    {
+      "name": "weekly-report"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2026-04-05T00:00:00.000Z",
+  "versionId": "1"
+}
